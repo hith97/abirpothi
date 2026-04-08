@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, SafeAreaView, ScrollView, Text, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, ScrollView, Text, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Logo from '../components/Logo';
 import Input from '../components/Input';
 import Button from '../components/Button';
 import RadioGroup from '../components/RadioGroup';
 import SocialLogin from '../components/SocialLogin';
 
-const SignupScreen = ({ onNavigateToSignin }) => {
+const SignupScreen = ({ onNavigateToSignin, onSignup }) => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('+91 372837 32873');
@@ -14,7 +15,7 @@ const SignupScreen = ({ onNavigateToSignin }) => {
   const [userType, setUserType] = useState('media');
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Logo />
@@ -59,11 +60,7 @@ const SignupScreen = ({ onNavigateToSignin }) => {
             onValueChange={setUserType}
           />
 
-          <Button 
-            title="Sign Up" 
-            onPress={() => console.log('Sign Up Pressed')} 
-            style={styles.signupButton}
-          />
+          <Button title="Sign Up" onPress={onSignup} style={styles.signupButton} />
 
           <View style={styles.dividerContainer}>
             <View style={styles.line} />
@@ -92,7 +89,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   header: {
-    paddingTop: 40,
+    paddingTop: 24,
     paddingBottom: 20,
     alignItems: 'center',
   },

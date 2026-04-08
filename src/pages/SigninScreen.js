@@ -1,18 +1,25 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, SafeAreaView, ScrollView, Text, TouchableOpacity } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Logo from '../components/Logo';
 import Input from '../components/Input';
 import Button from '../components/Button';
 import SocialLogin from '../components/SocialLogin';
 
-const SigninScreen = ({ onNavigateToSignup }) => {
+const SigninScreen = ({ onNavigateToSignup, onLogin }) => {
   const [username, setUsername] = useState('JohnSmith');
   const [email, setEmail] = useState('email@email.com');
   const [password, setPassword] = useState('password');
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Logo />
@@ -46,11 +53,7 @@ const SigninScreen = ({ onNavigateToSignup }) => {
             <Text style={styles.forgotPasswordText}>Forgot password?</Text>
           </TouchableOpacity>
 
-          <Button 
-            title="Sign In" 
-            onPress={() => console.log('Sign In Pressed')} 
-            style={styles.signinButton}
-          />
+          <Button title="Sign In" onPress={onLogin} style={styles.signinButton} />
 
           <View style={styles.dividerContainer}>
             <View style={styles.line} />
@@ -81,7 +84,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   header: {
-    paddingTop: 60,
+    paddingTop: 30,
     paddingBottom: 40,
     alignItems: 'center',
   },
@@ -94,7 +97,7 @@ const styles = StyleSheet.create({
   },
   forgotPasswordText: {
     fontSize: 12,
-    color: '#482708', // Secondary color
+    color: '#482708',
     fontWeight: 'bold',
   },
   signinButton: {
@@ -108,12 +111,12 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: '#482708', // Secondary color
+    backgroundColor: '#482708',
   },
   dividerText: {
     marginHorizontal: 10,
     fontSize: 12,
-    color: '#482708', // Secondary color
+    color: '#482708',
     fontWeight: 'bold',
   },
   footer: {
@@ -127,7 +130,7 @@ const styles = StyleSheet.create({
   },
   registerText: {
     fontSize: 12,
-    color: '#482708', // Secondary color
+    color: '#482708',
     fontWeight: 'bold',
   },
 });
